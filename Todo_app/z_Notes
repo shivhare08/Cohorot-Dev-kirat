@@ -1,0 +1,2 @@
+npm init -y = It automatically accepts all default values and creates package.json without asking questions.
+npm init = NPM asks you several questions before creating package.json.
