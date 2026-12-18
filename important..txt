@@ -1,0 +1,180 @@
+======git details===========
+git rm -r --cached --ignore-unmatch Todo_app/node_modules week4/node_modules    - to revert back the query
+======git details===========
+
+
+
+
+========Server knowlwdge================
+Remember: Authentication is the process; JWT and sessions are two different ways to implement it
+
+OAuth 2.0 / OpenID Connect	Users log in through providers like Google.
+
+JWT vs Session-Based Authentication
+Feature	JWT	Session
+User information  -	Encoded in token  -  Stored on server
+Server storage	   Usually not required	    Required
+Browser storage	   Cookie or web storage	Usually cookie
+Logout	   Token expiry/revocation strategy	Server can destroy session
+Server-side control	Less centralized	More centralized
+========Server knowlwdge================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+--NEED TO LEARN FOR GOOD KNOWLEDGE OF JS--
+
+Phase 2: DOM manipulation and events
+Very important
+You previously mentioned that DOM and Events were still left. Make sure you cover these properly.
+Topic	What you should learn
+
+DOM	getElementById, querySelector
+DOM manipulation	innerHTML, textContent, classList
+Events	click, change, input, submit
+Event handling	addEventListener()
+Event object	event.target, event.preventDefault()
+Event bubbling	Capturing and bubbling
+Forms	Reading and submitting form data
+Validation	Required fields, email, phone validation
+
+Practical example : Flight search form ->Passenger details
+
+Build:
+- From and To city selection.
+- Departure date selection.
+- Passenger count.
+- Search button.
+- Form validation.
+
+Phase 3: Modern JavaScript (ES6+)
+Must master
+These concepts are heavily used in React and modern frontend development.
+1. Template literals
+2. Destructuring
+3. Spread and Rest operators
+4. Default parameters
+5. Optional chaining (?.)
+6. Nullish coalescing (??)
+7. Modules (import and export)
+8. Classes and constructors
+9. Array methods (map, filter, reduce)
+10. Set and Map
+Example:
+const flights = [
+    { name: "IndiGo", price: 4500 },
+    { name: "Air India", price: 6500 },
+    { name: "Vistara", price: 8000 }
+];
+
+const affordableFlights = flights.filter(
+    flight => flight.price < 7000
+);
+
+console.log(affordableFlights);
+
+
+This is exactly the kind of logic you'll use to filter available flights.
+Phase 4: Asynchronous JavaScript
+Extremely important for backend integration
+You've already started learning callbacks and Promises. Now complete:
+1. Synchronous vs asynchronous JavaScript
+2. Callbacks
+3. Callback hell
+4. Promises
+5. .then() and .catch()
+6. async and await
+7. try and catch
+8. Fetch API
+9. JSON parsing (response.json())
+10. HTTP methods (GET, POST, PUT, PATCH, DELETE)
+Practical example:
+
+When a user searches for flights, your frontend sends a request to your Express backend.
+async function getFlights() {
+    try {
+        const response = await fetch(
+            'http://localhost:3001/flights'
+        );
+
+        const data = await response.json();
+
+        console.log(data);
+
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+
+Phase 5: Browser APIs and advanced concepts
+Learn these after the previous phases.
+Topic	Why you need it
+LocalStorage	Save preferences and non-sensitive data
+SessionStorage	Temporary browser data
+Cookies	Session management
+Date object	Flight dates and schedules
+FormData	Handle form submissions
+URLSearchParams	Manage URL query parameters
+setTimeout/setInterval	Timers and delayed actions
+Event delegation	Handle dynamic elements
+Debouncing	Optimize flight search
+Regular expressions	Input validation
