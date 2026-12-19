@@ -45,8 +45,8 @@ function verifyUser(req, res, next) {
         // return next()
 
         valid_user.token = jwt.sign({
-            username : valid_user.username
-        } , secret_key)
+            username: valid_user.username
+        }, secret_key)
         req.token_banadiya = valid_user.token
         req.data = valid_user
         return next()
@@ -55,6 +55,21 @@ function verifyUser(req, res, next) {
     res.json({
         message: "User password or username is not correct"
     })
+}
+
+function auth(reqData, resData, aange) {
+    const token = reqData.headers.authorization
+    const valid = jwt.verify(token, secret_key)
+
+    if (valid) {
+        reqData.username = valid.username
+        reqData.phone = valid.phone
+        aange()
+    } else {
+        res.json({
+            message: "user doesn't present"
+        })
+    }
 }
 
 app.post('/signup', (req, res) => {
@@ -68,36 +83,47 @@ app.post('/signup', (req, res) => {
 
     res.json({
         message: "signup successfully"
-    })
+    }) 
+    
+    //sending response to headers
+    res.header("Username?" , req.username)
+    res.header("phone?",req.phone)
+
+
 
 })
 
+app.post('/signin', (req, res) => {
 
-app.post('/signin', verifyUser, (req, res) => {
-    res.json({
-        message: "Welcome " + req.data.username,
-        token: req.token_banadiya,
-        data: req.data
-    })
+    const username = req.body.username
+    const password = req.body.password
 
-})
+    valid_user = users.find(n => n.username === username && n.password === password)
 
-app.get('/me',(req,res)=>{
-    // const token = req.headers.authorization
-    // const valid = users.find(n => n.token === token)
+    if (valid_user) {
+        const token_banadiya = jwt.sign({
+            username: username,
+            phone: 626908457
+        }, secret_key)
 
-    const token = req.headers.authorization
-    const valid = jwt.verify(token,secret_key)
-
-    if(valid){
         res.json({
-            username : valid.username,
+            message: "Welcome " + username,
+            token: token_banadiya
         })
-    }else{
-        res.json({
-            message : "user doesn't present"
-        })
+
+        return
     }
+
+    res.json({
+        message: "User password or username is not correct"
+    })
+})
+
+app.get('/me', auth, (req, res) => {
+    res.json({
+        username: req.username,
+        phone: req.phone
+    })
 })
 
 app.listen(5000);
