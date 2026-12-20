@@ -30,9 +30,22 @@
             username: username.value,
             password: password.value
         });
-        
-        console.log(token.data.token);
+        localStorage.setItem("key", token.data.token)
+
+        dashboard()
     }
+
+    async function dashboard() {
+        const data = await axios.get("http://localhost:5000/me",{
+            headers :{
+                authorization : localStorage.getItem("key")
+            }
+        })
+        console.log(data);
+        
+        document.getElementById("data").innerHTML = "Hey " + data.data.username
+    }
+
 
 </script>
 
@@ -47,7 +60,11 @@
         <input placeholder="username" id="signin_username" type="text" name="username">
         <input placeholder="password" id="signin_pass" type="text" name="password">
         <button onclick="signin()">submit</button>
-    </div> 
+
+        <center>
+            <h2 id="data"></h2>
+        </center>
+    </div>
 </body>
 
 </html>

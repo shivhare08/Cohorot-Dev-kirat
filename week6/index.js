@@ -64,7 +64,7 @@ function auth(reqData, resData, aange) {
 
     if (valid) {
         reqData.username = valid.username
-        reqData.phone = valid.phone
+        // reqData.phone = valid.phone
         aange()
     } else {
         res.json({
