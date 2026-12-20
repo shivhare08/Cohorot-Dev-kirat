@@ -1,9 +1,10 @@
 const express = require('express')
 const app = express()
 const jwt = require('jsonwebtoken')
+const cors = require('cors')
 const secret_key = "NkwupS*24#3$8"
 app.use(express.json())
-
+app.use(cors())
 const users = []
 
 function generateToken() {
@@ -72,6 +73,10 @@ function auth(reqData, resData, aange) {
     }
 }
 
+app.get('/',(req,res)=>{
+    res.sendFile(__dirname + "/public/index.html")
+})
+
 app.post('/signup', (req, res) => {
     const username = req.body.username
     const password = req.body.password
@@ -83,14 +88,7 @@ app.post('/signup', (req, res) => {
 
     res.json({
         message: "signup successfully"
-    }) 
-    
-    //sending response to headers
-    res.header("Username?" , req.username)
-    res.header("phone?",req.phone)
-
-
-
+    })
 })
 
 app.post('/signin', (req, res) => {
@@ -102,18 +100,15 @@ app.post('/signin', (req, res) => {
 
     if (valid_user) {
         const token_banadiya = jwt.sign({
-            username: username,
-            phone: 626908457
+            username: username, 
         }, secret_key)
 
         res.json({
             message: "Welcome " + username,
             token: token_banadiya
         })
-
         return
     }
-
     res.json({
         message: "User password or username is not correct"
     })
@@ -122,7 +117,6 @@ app.post('/signin', (req, res) => {
 app.get('/me', auth, (req, res) => {
     res.json({
         username: req.username,
-        phone: req.phone
     })
 })
 

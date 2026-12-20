@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.22.0/axios.min.js"></script>
+
+<script>
+    async function signup() {
+        const username = document.getElementById("signup_username");
+        const password = document.getElementById("signup_pass");
+
+        await axios.post("http://localhost:5000/signup", {
+            username: username.value,
+            password: password.value
+        });
+        alert("signed up")
+    }
+
+
+    async function signin() {
+        const username = document.getElementById("signin_username");
+        const password = document.getElementById("signin_pass");
+
+        const token = await axios.post("http://localhost:5000/signin", {
+            username: username.value,
+            password: password.value
+        });
+        
+        console.log(token.data.token);
+    }
+
+</script>
+
+<body>
+    <div>
+        <h2>Sign up</h2>
+        <input id="signup_username" placeholder="username" type="text" name="username">
+        <input id="signup_pass" placeholder="password" type="text" name="password">
+        <button onclick="signup()">submit</button>
+
+        <h2>Sign in</h2>
+        <input placeholder="username" id="signin_username" type="text" name="username">
+        <input placeholder="password" id="signin_pass" type="text" name="password">
+        <button onclick="signin()">submit</button>
+    </div> 
+</body>
+
+</html>
