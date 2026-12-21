@@ -2,6 +2,11 @@
 git rm -r --cached --ignore-unmatch Todo_app/node_modules week4/node_modules    - to revert back the query
 ======git details===========
 
+=======TERMINAL==============
+npm init -y
+=======TERMINAL==============
+
+
 
 
 
@@ -30,6 +35,7 @@ Pagination, filtering and sorting
 File uploads using Multer and Cloudinary
 API documentation using Swagger / OpenAPI
 Proper HTTP status codes and response structures
+
 Topic	What you should understand
 XSS	Injecting malicious scripts into websites
 CSRF	Tricking an authenticated browser into making unwanted requests
@@ -51,29 +57,7 @@ Also learn:
 - OWASP Top 10
 
 
-2. Backend security and vulnerabilities
-Topic	What you should understand
-XSS	Injecting malicious scripts into websites
-CSRF	Tricking an authenticated browser into making unwanted requests
-SQL Injection	Manipulating database queries
-NoSQL Injection	Manipulating MongoDB queries
-CORS	Controlling cross-origin browser access
-Rate Limiting	Restricting excessive requests
-Brute Force	Repeatedly guessing passwords
-IDOR / BOLA	Accessing another user's resources without permission
-SSRF	Making a server send unintended requests
-HTTPS / TLS	Encrypting communication between client and server
-
-Also learn:
-- Helmet.js
-- bcrypt / Argon2
-- Input sanitization and validation
-- Secure HTTP headers
-- Secrets management
-- OWASP Top 10
-
-
-3. Advanced authentication and authorization
+2. Advanced authentication and authorization
 Access tokens vs refresh tokens
 Token rotation and revocation
 Cookies: HttpOnly, Secure, SameSite
@@ -85,8 +69,7 @@ Role-Based Access Control (RBAC)
 Password reset and email verification
 
 
-
-4. Performance and scalability
+3. Performance and scalability
 - Redis caching
 - Load balancing
 - Horizontal vs vertical scaling
@@ -102,7 +85,7 @@ Technologies to explore:
 - Apache Kafka
 - Socket.IO
 
-5. DevOps and deployment
+4. DevOps and deployment
 Linux fundamentals
 Docker and Docker Compose
 CI/CD pipelines
@@ -114,7 +97,7 @@ Kubernetes fundamentals (later)
 Practical challenge: Dockerize your Express application and deploy it to a cloud server.
 
 
-6. Testing and code quality
+5. Testing and code quality
 - Unit testing
 - Integration testing
 - API testing
