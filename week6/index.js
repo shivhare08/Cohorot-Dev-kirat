@@ -117,6 +117,7 @@ app.post('/signin', (req, res) => {
 app.get('/me', auth, (req, res) => {
     res.json({
         username: req.username,
+        message : "Hogya sab sahi?"
     })
 })
 
