@@ -1,0 +1,5 @@
+const zodSchema = z.object({
+        page: z.coerce.number().int().positive(),
+        limit: z.coerce.number().int().positive().max(4)
+        //coerce - Because Express sends route parameters as strings, and Zod converts them into numbers
+    })
