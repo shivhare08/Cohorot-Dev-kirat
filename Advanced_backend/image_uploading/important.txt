@@ -1,0 +1,12 @@
+Multer - it is the express middleware used to handle multipart/form-data
+For example, when a user uploads an image, Multer receives that file and makes it available in your Express request.
+
+
+What is Cloudinary?
+Cloudinary is a cloud service that stores and manages images, videos and other media.
+Instead of storing large image files directly in MongoDB , SQL, we upload them to Cloudinary and save their URLs in MongoDB.
+
+Technology	Responsibility
+Multer	Receives uploaded files
+Cloudinary	Stores uploaded files
+MongoDB	Stores file URLs and related information
