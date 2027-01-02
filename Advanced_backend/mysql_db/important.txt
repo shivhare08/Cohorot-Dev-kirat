@@ -11,3 +11,23 @@ con.connect(function(err) {
     console.log("Result: " + result);
   });
 });
+
+we can make beautiful our terminal by color package
+color npm = npm i color then require it 
+example = console.log("server has been started".bgMagenta.white )
+-----------------------------------------------------------------------------
+const mysql = require('mysql2/promise')
+With mysql2/promise, createConnection() returns a Promise.
+Therefore, this code in your index.js is incorrect:
+mySql.connect((err) => {
+    if (err) throw err;
+}); You cannot use the callback-based .connect() approach with the Promise API.
+
+Use createPool()
+Why createPool()?
+- It manages multiple database connections.
+- Connections can be reused.
+- You don't need to manually connect every time.
+- It works directly with async/await.
+-----------------------------------------------------------------------------
+
